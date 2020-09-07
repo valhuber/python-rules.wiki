@@ -77,8 +77,9 @@ This can chain forward, even across tables.  So, a change to an OrderDetail can
 just the Order, which adjusts the Customer.
 
 This can be seen in the following log, resulting from client insertion
-of an `Order` and 2 `OrderDetails`.  The indention indicates the
-chaining of multi-table logic across tables.
+of an `Order` and 2 `OrderDetails` in 
+[`add_order.py`](https://github.com/valhuber/python-rules/blob/master/nw/trans_tests/add_order.py).  
+The indention indicates the chaining of multi-table logic across tables.
 
 ```python
 logic.logic_exec.listeners>before_flush BEGIN TRANSACTION LOGIC
