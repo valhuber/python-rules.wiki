@@ -4,16 +4,17 @@
 ## Logic Specifications (recap)
 The logic requirements can be summarized in the
 following rule-based specification:
-```
-Constraint: Customer.Balance <= Customer.CreditLimit
+```python
+Logic.constraint_rule(validate="Customer",
+                      as_condition="row.Balance <= row.CreditLimit")
+Logic.sum_rule(derive="Customer.Balance", as_sum_of="OrderList.AmountTotal",
+               where="row.ShippedDate is None")
 
-Customer.Balance = sum(OrderList.AmountTotal where ShippedDate is empty)
+Logic.sum_rule(derive="Order.AmountTotal", as_sum_of="OrderDetailList.Amount")
 
-Order.AmountTotal = sum(OrderDetails.Amount)
-
-OrderDetails.Amount = UnitPrice * Quantity
-
-OrderDetails.UnitPrice = copy(Product.UnitPrice)
+Logic.formula_rule(derive="OrderDetail.Amount",
+                   as_exp="row.UnitPrice * row.Quantity")
+Logic.copy_rule(derive="OrderDetail.UnitPrice", from_parent="ProductOrdered.UnitPrice")
 ```
 The specification addresses around a
 dozen transactions.  Here we look at:
