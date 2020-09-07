@@ -77,7 +77,8 @@ This can chain forward, even across tables.  So, a change to an OrderDetail can
 just the Order, which adjusts the Customer.
 
 This can be seen in the following log, resulting from client insertion
-of an `Order` and 2 `OrderDetails`:
+of an `Order` and 2 `OrderDetails`.  The indention indicates the
+chaining of multi-table logic across tables.
 
 ```python
 logic.logic_exec.listeners>before_flush BEGIN TRANSACTION LOGIC
