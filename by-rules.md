@@ -79,7 +79,7 @@ just the Order, which adjusts the Customer.
 This can be seen in the following log, resulting from client insertion
 of an `Order` and 2 `OrderDetails`:
 
-'''python
+```python
 logic.logic_exec.listeners>before_flush BEGIN TRANSACTION LOGIC
 Order[None] {Insert - client} AmountTotal: 0, CustomerId: ALFKI, EmployeeId: 6, Freight: 1, Id: None, OrderDate: None, RequiredDate: None, ShipAddress: None, ShipCity: Richmond, ShipCountry: None, ShipName: None, ShipPostalCode: None, ShipRegion: None, ShipVia: None, ShippedDate: None  row@: 0x10e40d820 - 2020-09-06 21:15:21,616 - logic_logger - DEBUG
 Order[None] {formula_rules} AmountTotal: 0, CustomerId: ALFKI, EmployeeId: 6, Freight: 1, Id: None, OrderDate: None, RequiredDate: None, ShipAddress: None, ShipCity: Richmond, ShipCountry: None, ShipName: None, ShipPostalCode: None, ShipRegion: None, ShipVia: None, ShippedDate: None  row@: 0x10e40d820 - 2020-09-06 21:15:21,616 - engine_logger - DEBUG
@@ -102,4 +102,4 @@ OrderDetail[None] {Formula Amount} Amount: 38.0000000000, Discount: 0, Id: None,
 ..Order[None] {formula_rules} AmountTotal:  [0-->] 38.0000000000, CustomerId: ALFKI, EmployeeId: 6, Freight: 1, Id: None, OrderDate: None, RequiredDate: None, ShipAddress: None, ShipCity: Richmond, ShipCountry: None, ShipName: None, ShipPostalCode: None, ShipRegion: None, ShipVia: None, ShippedDate: None  row@: 0x10eedf1f0 - 2020-09-06 21:15:25,195 - engine_logger - DEBUG
 ....Customer[ALFKI] {Update - Adjusting Customer} Address: Obere Str. 57, Balance:  [1034.0000000000-->] 1072.0000000000, City: Berlin, CompanyName: Alfreds Futterkiste, ContactName: Maria Anders, ContactTitle: Sales Representative, Country: Germany, CreditLimit: 1060.0000000000, Fax: 030-0076545, Id: ALFKI, Phone: 030-0074321, PostalCode: 12209, Region: Western Europe  row@: 0x10eee3e20 - 2020-09-06 21:15:25,196 - logic_logger - DEBUG
 ....Customer[ALFKI] {formula_rules} Address: Obere Str. 57, Balance:  [1034.0000000000-->] 1072.0000000000, City: Berlin, CompanyName: Alfreds Futterkiste, ContactName: Maria Anders, ContactTitle: Sales Representative, Country: Germany, CreditLimit: 1060.0000000000, Fax: 030-0076545, Id: ALFKI, Phone: 030-0074321, PostalCode: 12209, Region: Western Europe  row@: 0x10eee3e20 - 2020-09-06 21:15:25,197 - engine_logger - DEBUG
-'''
+```
