@@ -15,6 +15,9 @@ Transaction logic does not address:
 * sqlalchemy updates not using Mapped Class (ie., "raw sql")
 * updates made outside sqlalchemy
 
+Open questions:
+* Inheritance
+
 ## Usage
 
 ### Declaring Rules
@@ -49,9 +52,6 @@ desirable.
 Execution begins in [exec_trans_logic](https://github.com/valhuber/logic-explore/tree/master/logic_engine/exec_trans_logic),
 which listens for `before_flush` which, for each row:
 1. Creates a [LogicRow](https://github.com/valhuber/logic-explore/blob/master/logic_engine/exec_row_logic/logic_row.py): this wraps the row and old_row
-2. And passes it to [RowLogicExec](https://github.com/valhuber/logic-explore/blob/master/logic_engine/exec_row_logic/row_logic_exec.py):
-this is the core of the rules engine
-
-RowLogicExec contains the logic for inserted, deleted and updated rows.
+2. Logic row implements the logic for for `insert`, `delete` and `update` rows.
 It finds the rules for that mapped table from the RuleBank,
 and executes the [rule_type instance](https://github.com/valhuber/logic-explore/tree/master/logic_engine/rule_type)
