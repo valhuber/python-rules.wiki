@@ -23,6 +23,11 @@ and rollup to AmountTotal / Balance to check CreditLimit
 * **Ship / Unship an Order (Adjust Balance) -** when an Order's DateShippped
 is changed, adjust the Customers balance
 
+These required about 200 lines of code (not counting shareable logic in utils):
+* 20 in [`__init__.py`](https://github.com/valhuber/python-rules/blob/master/nw/nw_logic/__init__.py)
+* 90 in `nw_logic/order_code.py` ([code here](https://github.com/valhuber/logic-explore/blob/master/nw/nw_logic/order_code.py))
+* 90 in `nw_logic/order_detail_code.py` ([code here](https://github.com/valhuber/python-rules/blob/master/nw/nw_logic/order_detail_code.py))
+
 ## Add Order: Check Credit
 
 Here we focus on placing an
