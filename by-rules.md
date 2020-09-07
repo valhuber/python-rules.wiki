@@ -25,24 +25,24 @@ Minimally running on 9/6/2020: able to save order (certain paths of copy, formul
 
 ### Declaring Rules
 Rules are declared with function calls -
-see [nw-rules-bank](https://github.com/valhuber/logic-explore/blob/master/nw/nw_logic/nw_rules_bank.py)].
+see [nw-rules-bank](https://github.com/valhuber/python-rules/blob/master/nw/nw_logic/nw_rules_bank.py)].
 
 Note you can code completion enables you to discover
 and code rules in IDEs.
 
 ## Implementation
-The [logic-engine](https://github.com/valhuber/logic-explore/tree/master/logic_engine)
+The [logic-engine](https://github.com/valhuber/python-rules/tree/master/logic_engine)
 provides for the definition and enforcement of rules.
 
 ### Rule Declared on Mapped Classes
-[logic.py](https://github.com/valhuber/logic-explore/blob/master/logic_engine/logic.py)
+[logic.py](https://github.com/valhuber/python-rules/blob/master/logic_engine/logic.py)
 provides functions for rule definition.  These "deposit" the rules in the
-[rules_bank](https://github.com/valhuber/logic-explore/tree/master/logic_engine/rule_bank).
+[rules_bank](https://github.com/valhuber/python-rules/tree/master/logic_engine/rule_bank).
 
-Rule classes are in the [rule_type](https://github.com/valhuber/logic-explore/tree/master/logic_engine/rule_type)
+Rule classes are in the [rule_type](https://github.com/valhuber/python-rules/tree/master/logic_engine/rule_type)
 package.  Instances of these are what is deposited in the RuleBank.
 
-The [rule_bank](https://github.com/valhuber/logic-explore/blob/master/logic_engine/rule_bank/rule_bank.py)
+The [rule_bank](https://github.com/valhuber/python-rules/blob/master/logic_engine/rule_bank/rule_bank.py)
 is a singleton, which maintains the rules by table.
 
 `rule_bank_withdraw` and `rule_back_deposit` are essentially
@@ -52,9 +52,9 @@ desirable.
 
 ### Execution
 
-Execution begins in [exec_trans_logic](https://github.com/valhuber/logic-explore/tree/master/logic_engine/exec_trans_logic),
+Execution begins in [exec_trans_logic](https://github.com/valhuber/python-rules/tree/master/logic_engine/exec_trans_logic),
 which listens for `before_flush` which, for each row:
-1. Creates a [LogicRow](https://github.com/valhuber/logic-explore/blob/master/logic_engine/exec_row_logic/logic_row.py): this wraps the row and old_row
+1. Creates a [LogicRow](https://github.com/valhuber/python-rules/blob/master/logic_engine/exec_row_logic/logic_row.py): this wraps the row and old_row
 2. Logic row implements the logic for for `insert`, `delete` and `update` rows.
 It finds the rules for that mapped table from the RuleBank,
-and executes the [rule_type instance](https://github.com/valhuber/logic-explore/tree/master/logic_engine/rule_type)
+and executes the [rule_type instance](https://github.com/valhuber/python-rules/tree/master/logic_engine/rule_type)
