@@ -18,9 +18,6 @@ Transaction logic does not address:
 Open questions:
 * Inheritance
 
-### Status
-Minimally running on 9/6/2020: able to save order (certain paths of copy, formula and sum rules).
-
 ## Usage
 
 ### Declaring Rules
