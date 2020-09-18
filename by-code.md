@@ -44,7 +44,8 @@ the balance and check it against the credit.
 
 Execution begins in `trans_tests/add_order.py`.
 
-The import statement `from nw.nw_logic import session` runs `nw_logic/__init__`,
+The import statement `from nw.nw_logic import session` runs
+[`nw_logic/__init__`](../blob/master/nw/nw_logic/__init__.py),
 which opens the database and registers the listeners.
 
 These forward `before_flush` events to `nw_logic/order_details_code.py` and
