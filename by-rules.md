@@ -61,7 +61,15 @@ desirable.
 
 ### Execution
 
-Execution begins in [exec_trans_logic](https://github.com/valhuber/python-rules/tree/master/logic_engine/exec_trans_logic),
+Here we focus on placing an order, and checking credit. The focus here is on multi-level roll-ups, to compute the balance and check it against the credit.
+
+Execution begins in trans_tests/add_order.py.
+
+The import statement from nw.nw_logic import session runs nw_logic/__init__, which opens the database and registers the listeners.
+
+When add_order.py issues commit, sqlalchemy invokes the listeners. These forward before_flush events to nw_logic/order_details_code.py and nw_logic/order_code.py.
+
+Rules execution begins in [exec_trans_logic](https://github.com/valhuber/python-rules/tree/master/logic_engine/exec_trans_logic),
 which listens for `before_flush` which, for each row:
 1. Creates a [LogicRow](https://github.com/valhuber/python-rules/blob/master/logic_engine/exec_row_logic/logic_row.py): this wraps the row and old_row
 2. Logic row implements the logic for for `insert`, `delete` and `update` rows.
