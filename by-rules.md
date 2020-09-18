@@ -63,18 +63,21 @@ desirable.
 
 Here we focus on placing an order, and checking credit. The focus here is on multi-level roll-ups, to compute the balance and check it against the credit.
 
-Execution begins in trans_tests/add_order.py.
+Execution begins in [`trans_tests/add_order.py`](../blob/master/nw/trans_tests/add_order.py).
 
-The import statement from nw.nw_logic import session runs nw_logic/__init__, which opens the database and registers the listeners.
+The import statement `from nw.nw_logic import session` runs
+[`nw_logic/__init__`](../blob/master/nw/nw_logic/__init__.py),
+which opens the database and registers the listeners.
 
-When add_order.py issues commit, sqlalchemy invokes the listeners. These forward before_flush events to nw_logic/order_details_code.py and nw_logic/order_code.py.
-
-Rules execution begins in [exec_trans_logic](https://github.com/valhuber/python-rules/tree/master/logic_engine/exec_trans_logic),
+When `add_order.py` issues commit, sqlalchemy invokes the
+[`listeners`](../blob/master/nw/nw_logic/__init__.py).
+These forward `before_flush` events to
+[exec_trans_logic](../blob/master/logic_engine/exec_trans_logic),
 which listens for `before_flush` which, for each row:
-1. Creates a [LogicRow](https://github.com/valhuber/python-rules/blob/master/logic_engine/exec_row_logic/logic_row.py): this wraps the row and old_row
+1. Creates a [LogicRow](../blob/master/logic_engine/exec_row_logic/logic_row.py): this wraps the row and old_row
 2. Logic row implements the logic for for `insert`, `delete` and `update` rows.
 It finds the rules for that mapped table from the RuleBank,
-and executes the [rule_type instance](https://github.com/valhuber/python-rules/tree/master/logic_engine/rule_type)
+and executes the [rule_type instance](../blob/master/logic_engine/rule_type)
 
 Rules operation is "forward chaining".  The system analyzes each rule for dependencies;
 when those are changed, the system recomputes (or adjusts) the referencing value.
