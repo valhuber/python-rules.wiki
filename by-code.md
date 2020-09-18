@@ -19,7 +19,9 @@ Rule.formula(derive=OrderDetail.ShippedDate, as_expression=lambda row: row.Order
 Rule.sum(derive=Product.UnitsShipped, as_sum_of=OrderDetail.Quantity,
          where="row.ShippedDate is not None")
 Rule.formula(derive=Product.UnitsInStock, calling=units_shipped)
-```The specification addresses around a
+```
+
+The specification addresses around a
 dozen transactions.  Here we look at:
 * **Add Order (Check Credit) -** enter an order/orderdetails,
 and rollup to AmountTotal / Balance to check CreditLimit
