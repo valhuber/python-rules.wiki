@@ -42,7 +42,7 @@ order, and checking credit. The focus here
 is on multi-level roll-ups, to compute
 the balance and check it against the credit.
 
-Execution begins in `trans_tests/add_order.py`.
+Execution begins in [`trans_tests/add_order.py`](../blob/master/nw/trans_tests/add_order.py).
 
 The import statement `from nw.nw_logic import session` runs
 [`nw_logic/__init__`](../blob/master/nw/nw_logic/__init__.py),
