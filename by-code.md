@@ -48,6 +48,8 @@ The import statement `from nw.nw_logic import session` runs
 [`nw_logic/__init__`](../blob/master/nw/nw_logic/__init__.py),
 which opens the database and registers the listeners.
 
+When `add_order.py` issues commit, sqlalchemy invokes the
+[`listeners`](../blob/master/nw/nw_logic/__init__.py).
 These forward `before_flush` events to 
 [`nw_logic/order_details_code.py`](../blob/master/nw/nw_logic/order_detail_code.py)
 and [`nw_logic/order_code.py`](../blob/master/nw/nw_logic/order_code.py).
