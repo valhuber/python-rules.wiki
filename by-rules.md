@@ -25,16 +25,20 @@ Rules are declared with function calls -
 see [nw-rules-bank](https://github.com/valhuber/python-rules/blob/master/nw/nw_logic/nw_rules_bank.py)],
 which looks like this:
 ```python
-Logic.constraint_rule(validate="Customer",
-                      as_condition="row.Balance <= row.CreditLimit")
-Logic.sum_rule(derive="Customer.Balance", as_sum_of="OrderList.AmountTotal",
-               where="row.ShippedDate is None")
+Rule.constraint(validate=Customer, as_condition=lambda row: row.Balance <= row.CreditLimit,
+                error_msg="balance ({row.Balance}) exceeds credit ({row.CreditLimit})")
+Rule.sum(derive=Customer.Balance, as_sum_of=Order.AmountTotal,
+         where=lambda row: row.ShippedDate is None)
 
-Logic.sum_rule(derive="Order.AmountTotal", as_sum_of="OrderDetailList.Amount")
+Rule.sum(derive=Order.AmountTotal, as_sum_of=OrderDetail.Amount)
 
-Logic.formula_rule(derive="OrderDetail.Amount",
-                   as_exp="row.UnitPrice * row.Quantity")
-Logic.copy_rule(derive="OrderDetail.UnitPrice", from_parent="ProductOrdered.UnitPrice")
+Rule.formula(derive=OrderDetail.Amount, as_expression=lambda row: row.UnitPrice * row.Quantity)
+Rule.copy(derive=OrderDetail.UnitPrice, from_parent=Product.UnitPrice)
+Rule.formula(derive=OrderDetail.ShippedDate, as_expression=lambda row: row.OrderHeader.ShippedDate)
+
+Rule.sum(derive=Product.UnitsShipped, as_sum_of=OrderDetail.Quantity,
+         where="row.ShippedDate is not None")
+Rule.formula(derive=Product.UnitsInStock, calling=units_shipped)
 ```
 
 Note code completion enables you to discover and code rules in IDEs.
@@ -46,12 +50,12 @@ provides for the definition and enforcement of rules.
 ### Rule Declared on Mapped Classes
 [logic.py](https://github.com/valhuber/python-rules/blob/master/logic_engine/logic.py)
 provides functions for rule definition.  These "deposit" the rules in the
-[rules_bank](https://github.com/valhuber/python-rules/tree/master/logic_engine/rule_bank).
+[rules_bank](../blob/master/logic_engine/rule_bank).
 
-Rule classes are in the [rule_type](https://github.com/valhuber/python-rules/tree/master/logic_engine/rule_type)
+Rule classes are in the [rule_type](../blob/master/logic_engine/rule_type)
 package.  Instances of these are what is deposited in the RuleBank.
 
-The [rule_bank](https://github.com/valhuber/python-rules/blob/master/logic_engine/rule_bank/rule_bank.py)
+The [rule_bank](..blob/master/logic_engine/rule_bank/rule_bank.py)
 is a singleton, which maintains the rules by table.
 
 `rule_bank_withdraw` and `rule_back_deposit` are essentially
@@ -86,7 +90,7 @@ just the Order, which adjusts the Customer.
 
 This can be seen in the following log, resulting from client insertion
 of an `Order` and 2 `OrderDetails` in 
-[`add_order.py`](https://github.com/valhuber/python-rules/blob/master/nw/trans_tests/add_order.py).  
+[`add_order.py`](../blob/master/nw/trans_tests/add_order.py).  
 * The indention indicates the chaining of multi-table logic across tables.
 * Row state is shown for each column, including *old values* [in brackets].
 
