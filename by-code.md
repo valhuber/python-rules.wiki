@@ -5,18 +5,21 @@
 The logic requirements can be summarized in the
 following rule-based specification:
 ```python
-Logic.constraint_rule(validate="Customer",
-                      as_condition="row.Balance <= row.CreditLimit")
-Logic.sum_rule(derive="Customer.Balance", as_sum_of="OrderList.AmountTotal",
-               where="row.ShippedDate is None")
+Rule.constraint(validate=Customer, as_condition=lambda row: row.Balance <= row.CreditLimit,
+                error_msg="balance ({row.Balance}) exceeds credit ({row.CreditLimit})")
+Rule.sum(derive=Customer.Balance, as_sum_of=Order.AmountTotal,
+         where=lambda row: row.ShippedDate is None)
 
-Logic.sum_rule(derive="Order.AmountTotal", as_sum_of="OrderDetailList.Amount")
+Rule.sum(derive=Order.AmountTotal, as_sum_of=OrderDetail.Amount)
 
-Logic.formula_rule(derive="OrderDetail.Amount",
-                   as_exp="row.UnitPrice * row.Quantity")
-Logic.copy_rule(derive="OrderDetail.UnitPrice", from_parent="ProductOrdered.UnitPrice")
-```
-The specification addresses around a
+Rule.formula(derive=OrderDetail.Amount, as_expression=lambda row: row.UnitPrice * row.Quantity)
+Rule.copy(derive=OrderDetail.UnitPrice, from_parent=Product.UnitPrice)
+Rule.formula(derive=OrderDetail.ShippedDate, as_expression=lambda row: row.OrderHeader.ShippedDate)
+
+Rule.sum(derive=Product.UnitsShipped, as_sum_of=OrderDetail.Quantity,
+         where="row.ShippedDate is not None")
+Rule.formula(derive=Product.UnitsInStock, calling=units_shipped)
+```The specification addresses around a
 dozen transactions.  Here we look at:
 * **Add Order (Check Credit) -** enter an order/orderdetails,
 and rollup to AmountTotal / Balance to check CreditLimit
@@ -27,6 +30,8 @@ These required about 200 lines of code (not counting shareable logic in utils):
 * 20 in `__init__.py` to set up listeners [`code here`](https://github.com/valhuber/python-rules/blob/master/nw/nw_logic/__init__.py)
 * 90 in `nw_logic/order_code.py` for Order code ([code here](https://github.com/valhuber/logic-explore/blob/master/nw/nw_logic/order_code.py))
 * 90 in `nw_logic/order_detail_code.py` for OrderDetail code ([code here](https://github.com/valhuber/python-rules/blob/master/nw/nw_logic/order_detail_code.py))
+
+The by-hand code **does not** address the cascade of ShippedDate into OrderDetails, nor its adjustment to Products.
 
 ## Add Order: Check Credit
 
