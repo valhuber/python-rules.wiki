@@ -30,8 +30,8 @@ is changed, adjust the Customers balance
 
 These required about 200 lines of code (not counting shareable logic in utils):
 * 20 in `__init__.py` to set up listeners [`code here`](../blob/master/nw/nw_logic/__init__.py)
-* 90 in `nw_logic/order_code.py` for Order code ([code here](https://github.com/valhuber/python-rules/blob/master/nw/nw_logic/order_code.py))
-* 90 in `nw_logic/order_detail_code.py` for OrderDetail code ([code here](https://github.com/valhuber/python-rules/blob/master/nw/nw_logic/order_detail_code.py))
+* 90 in `nw_logic/order_code.py` for Order code ([code here](../blob/master/nw/nw_logic/order_code.py))
+* 90 in `nw_logic/order_detail_code.py` for OrderDetail code ([code here](../blob/master/nw/nw_logic/order_detail_code.py))
 
 The by-hand code **does not** address the cascade of ShippedDate into OrderDetails, nor its adjustment to Products.
 
@@ -48,7 +48,7 @@ The import statement `from nw.nw_logic import session` runs `nw_logic/__init__`,
 which opens the database and registers the listeners.
 
 These forward `before_flush` events to `nw_logic/order_details_code.py` and
-`nw_logic/order_code.py` ([code here](https://github.com/valhuber/logic-explore/blob/master/nw/nw_logic/order_code.py)).
+`nw_logic/order_code.py` ([code here](../blob/master/nw/nw_logic/order_code.py)).
 
 
 ### Adjustment Logic
