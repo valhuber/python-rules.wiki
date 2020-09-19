@@ -43,7 +43,7 @@ Rule.formula(derive=Product.UnitsInStock, calling=units_shipped)
 
 Note code completion enables you to discover and code rules in IDEs.
 
-## Implementation
+## Implementation Overview
 The [logic-engine](https://github.com/valhuber/python-rules/tree/master/logic_engine)
 provides for the definition and enforcement of rules.
 
@@ -71,7 +71,16 @@ Execution begins in [`trans_tests/add_order.py`](../blob/master/nw/trans_tests/a
 
 The import statement `from nw.nw_logic import session` runs
 [`nw_logic/__init__`](../blob/master/nw/nw_logic/__init__.py),
-which opens the database and registers the listeners.
+which
+1. opens the database (create engine, conn etc)
+1. calls `rule_bank_setup.setup(session, engine)` to initialize the RuleBank
+1. calls `activate_basic_check_credit_rules()`,
+which loads the rules into the RuleBank
+(but does not execute them)
+1. calls `rule_bank_setup.validate(session, engine)  # checks for cycles, etc`
+
+The RuleBank is a singleton, which
+maintains the rules for each mapped class.
 
 When `add_order.py` issues commit, sqlalchemy invokes the
 [`listeners`](../blob/master/nw/nw_logic/__init__.py).
@@ -86,7 +95,7 @@ and executes the [rule_type instance](../blob/master/logic_engine/rule_type)
 Rules operation is "forward chaining".  The system analyzes each rule for dependencies;
 when those are changed, the system recomputes (or adjusts) the referencing value.
 This can chain forward, even across tables.  So, a change to an OrderDetail can
-just the Order, which adjusts the Customer.
+adjust the Order, which adjusts the Customer.
 
 This can be seen in the following log, resulting from client insertion
 of an `Order` and 2 `OrderDetails` in 
@@ -118,3 +127,69 @@ OrderDetail[None] {Formula Amount} Amount: 38.0000000000, Discount: 0, Id: None,
 ....Customer[ALFKI] {Update - Adjusting Customer} Address: Obere Str. 57, Balance:  [1034.0000000000-->] 1072.0000000000, City: Berlin, CompanyName: Alfreds Futterkiste, ContactName: Maria Anders, ContactTitle: Sales Representative, Country: Germany, CreditLimit: 1060.0000000000, Fax: 030-0076545, Id: ALFKI, Phone: 030-0074321, PostalCode: 12209, Region: Western Europe  row@: 0x10eee3e20 - 2020-09-06 21:15:25,196 - logic_logger - DEBUG
 ....Customer[ALFKI] {formula_rules} Address: Obere Str. 57, Balance:  [1034.0000000000-->] 1072.0000000000, City: Berlin, CompanyName: Alfreds Futterkiste, ContactName: Maria Anders, ContactTitle: Sales Representative, Country: Germany, CreditLimit: 1060.0000000000, Fax: 030-0076545, Id: ALFKI, Phone: 030-0074321, PostalCode: 12209, Region: Western Europe  row@: 0x10eee3e20 - 2020-09-06 21:15:25,197 - engine_logger - DEBUG
 ```
+
+## Key Elements
+
+### Rules Bank
+
+A singleton with (from the code):
+```
+Attributes
+
+_tables Dict[mapped_class_name: str, List[TableRules]]
+_metadata, _base, _engine from sqlalchemy
+```
+
+Where `TableRules` is (again, from the code):
+```
+Rules and dependencies for a mapped class
+
+attributes
+ rules : List['AbstractRule'] -- Sums, Constraints, Formulas etc for this mapped class
+ referring_children : Dict[parent_role_name - str, List[parent_attr_name: str]] - Information driving cascade
+```
+
+### Formulas - Dependencies and Pruning
+
+Each `formula` has an `_exec_order`, which determines
+execution order.  It is set in
+[`rule_bank_setup.validate()`](../blob/master/logic_engine/rule_bank/rule_bank_setup.py),
+(and yes, detects cycles).
+
+Formulas are also pruned if their dependent attributes
+are unchanged.  This is driven by `formula._dependencies`,
+which is list of attributes this rule refers to, including parent.attribute.
+
+This is set in the formula constructor which calls
+[`AbstractRule#parse_dependencies](../blob/master/logic_engine/rule_type/abstractrule.py).
+
+### Aggregates - Adjustments (1 per parent)
+The objective here is adjustment processing.  Also,
+consider that a parent might have multiple sums/counts
+from a single child.  An additional objective is that
+these result in only 1 update to the parent.
+
+Aggregate processing (from the code):
+```
+For each child -> parent role,
+    For each aggregate along that role
+        execute sum (etc) logic which set parent_adjustor (as req'd)
+    use parent_adjustor to save altered parent
+
+``` 
+`ParentRoleAdjustor` is a class (from the code):
+```
+Contains current / previous parent_logic_row iff parent needs adjustment,
+and method to save_altered_parents.
+
+Instances are passed to <aggregate>.adjust_parent who will set parent row(s) values
+iff adjustment is required (e.g., summed value changes, where changes, fk changes, etc)
+This ensures only 1 update per set of aggregates along a given role
+```
+
+where `save_altered_parent`:
+```
+Save (chain) parent iff parent_logic_row has been set by sum/count executor.
+```
+
+### Cascade Changed Parent References
