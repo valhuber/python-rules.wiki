@@ -1,4 +1,4 @@
-#Performance is key
+# Performance is key
 
 Rules have been used in decision logic, and even in some ORM systems.  They can provide great value, but typically do not provide scalable transaction performance.
 
@@ -18,7 +18,7 @@ If a customer has thousands of orders, each with thousands of items, this will b
 
 But if the system leverages the old/new to make an adjustment update, an order of $50 simply means _”add 50 to the existing balance”_ - no need to aggregate the totals.
  
-##### Adjustments - sum / counts adjusted in 1 row updates, not expensive aggregate SQLs
+### Adjustments - sum / counts adjusted in 1 row updates, not expensive aggregate SQLs
 Rollups provoke an important design choice: store the aggregate,
 or sum things on the fly.  Here, the stored aggregates are `Customer.Balance`, and `Order.AmountTotal`
 (a *chained* aggregate).  There are good cases to be made for both approaches:
@@ -39,3 +39,12 @@ a "late binding" decision, like a sql index.)
 The logic engine uses the **Stored Aggregate** approach.  This optimizes
 multi-table update logic chaining, where updates to 1 row
 trigger updates to other rows, which further chain to still more rows.
+
+
+### Pruning
+
+Pruning was core to changing Order dates:
+
+* `DueDate` had no dependencies, so all the logic for adjusting Customers and cascading OrderDetails was pruned.
+
+* Contrast this to the multiple rows retrieved / update when `ShippedDate` is changed.
