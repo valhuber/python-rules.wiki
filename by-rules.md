@@ -171,13 +171,15 @@ these result in only 1 update to the parent.
 
 Aggregate processing (from the code):
 ```
+Objective: 1 (one) update per role, for N aggregates along that role.
+
 For each child -> parent role,
     For each aggregate along that role
         execute sum (etc) logic which set parent_adjustor (as req'd)
     use parent_adjustor to save altered parent
 
 ``` 
-`ParentRoleAdjustor` is a class (from the code):
+`ParentRoleAdjustor` is a class (from the `LogicRow` code):
 ```
 Contains current / previous parent_logic_row iff parent needs adjustment,
 and method to save_altered_parents.
@@ -193,3 +195,34 @@ Save (chain) parent iff parent_logic_row has been set by sum/count executor.
 ```
 
 ### Cascade Changed Parent References
+Child rows can reference parent attributes,
+as in `OrderDetail.ShippedDate`. So,
+* if the parent is altered, cascade to children
+* advising children that casade is along role xyz
+
+So, `LogicRow.update()` calls `cascade_to_children`:
+```
+Child Formulas can reference (my) Parent Attributes, so...
+If the *referenced* Parent Attributes are changed, cascade to child
+Setting update_msg to denote parent_role
+This will cause each child to recompute all formulas referencing that role
+eg,
+  OrderDetail.ShippedDate = Order.ShippedDate, so....
+  Order cascades changed ShippedDate => OrderDetailList
+```
+This of course requires we track
+the child references to a parent, by role.
+We obtain that via
+[`rule_bank_withdraw.get_referring_children`](../blob/master/logic_engine/rule_bank/rule_bank_withdraw.py):
+```
+def get_referring_children(parent_logic_row: LogicRow) -> dict:
+    """
+    return RulesBank[class_name].referring_children (create if None)
+    referring_children is <parent_role_name>, parent_attribute_list()
+    """
+```
+This information is updated into the RuleBank (if not set)
+by the method above.  The design intent was to build
+it when "depositing" rules into the RuleBank, but
+`get_mapper` requires a mapped instance as input
+(unavailable when the RuleBank is being created).
