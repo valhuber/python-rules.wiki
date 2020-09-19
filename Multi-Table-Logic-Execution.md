@@ -12,8 +12,12 @@ In some cases such as decision logic, this is inescapable - you have to run all 
 
    1. And when the rules must be run, the declarative nature of rules enables the system to execute the rules in any manner that returns the correct result.  In particular, the system can avoid expensive aggregate queries, and use the old/new delta to compute a 1-row adjustment to the parent row.
 
-:::For example
+For example, imagine you need to compute the balance for the credit limit check.  You need to add all the order totals (an expensive SQL `sum).  But it’s worse - the order total _itself_ is a summed field, so you need to add all of those too.
 
+If a customer has thousands of orders, each with thousands of items, this will be painfully slow.
+
+But if the system leverages the old/new to make an adjustment update, an order of $50 simply means _”add 50 to the existing balance”_ - no need to aggregate the totals.
+ 
 ##### Adjustments - sum / counts adjusted in 1 row updates, not expensive aggregate SQLs
 Rollups provoke an important design choice: store the aggregate,
 or sum things on the fly.  Here, the stored aggregates are `Customer.Balance`, and `Order.AmountTotal`
