@@ -48,14 +48,14 @@ The [logic-engine](https://github.com/valhuber/python-rules/tree/master/logic_en
 provides for the definition and enforcement of rules.
 
 ### Rule Declared on Mapped Classes
-[logic.py](https://github.com/valhuber/python-rules/blob/master/logic_engine/logic.py)
+[rules.py](../blob/master/logic_engine/rules.py)
 provides functions for rule definition.  These "deposit" the rules in the
 [rules_bank](../blob/master/logic_engine/rule_bank).
 
 Rule classes are in the [rule_type](../blob/master/logic_engine/rule_type)
 package.  Instances of these are what is deposited in the RuleBank.
 
-The [rule_bank](..blob/master/logic_engine/rule_bank/rule_bank.py)
+The [rule_bank](../blob/master/logic_engine/rule_bank/rule_bank.py)
 is a singleton, which maintains the rules by table.
 
 `rule_bank_withdraw` and `rule_back_deposit` are essentially
@@ -83,13 +83,17 @@ The RuleBank is a singleton, which
 maintains the rules for each mapped class.
 
 When `add_order.py` issues commit, sqlalchemy invokes the
-[`listeners`](../blob/master/nw/nw_logic/__init__.py).
-These forward `before_flush` events to
-[exec_trans_logic](../blob/master/logic_engine/exec_trans_logic),
-which listens for `before_flush` which, for each row:
-1. Creates a [LogicRow](../blob/master/logic_engine/exec_row_logic/logic_row.py): this wraps the row and old_row
+[`before_flush listeners`](../blob/master/logic_engine/exec_trans_logic/listeners.py),
+which, for each row:
+1. Creates a [LogicRow instance](../blob/master/logic_engine/exec_row_logic/logic_row.py): this wraps the row and old_row
 2. Logic row implements the logic for for `insert`, `delete` and `update` rows.
-It finds the rules for that mapped table from the RuleBank,
+This is the **core of the rules engine.**
+
+The `old_row` is of paramount importance, enabling
+pruning, adjustment logic, and user logic (how much
+did the salary change?)
+
+LogicRow finds the rules for that mapped table from the RuleBank,
 and executes the [rule_type instance](../blob/master/logic_engine/rule_type)
 
 Rules operation is "forward chaining".  The system analyzes each rule for dependencies;
@@ -161,7 +165,7 @@ are unchanged.  This is driven by `formula._dependencies`,
 which is list of attributes this rule refers to, including parent.attribute.
 
 This is set in the formula constructor which calls
-[`AbstractRule#parse_dependencies](../blob/master/logic_engine/rule_type/abstractrule.py).
+[`AbstractRule#parse_dependencies`](../blob/master/logic_engine/rule_type/abstractrule.py).
 
 ### Aggregates - Adjustments (1 per parent)
 The objective here is adjustment processing.  Also,
