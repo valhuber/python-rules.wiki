@@ -1,3 +1,19 @@
+#Performance is key
+
+Rules have been used in decision logic, and even in some ORM systems.  They can provide great value, but typically do not provide scalable transaction performance.
+
+In some cases such as decision logic, this is inescapable - you have to run all the rules on all the supplied data.  But on _transactional systems,_ this is not the case.  Instead of just processing an array of row objects, the system can (and must) recognize that:
+
+* each updated row has an _existing_ row on disk - the _old values_
+
+* the system can compare the old values to the new values, and
+
+   1. Prune the rules that do not apply
+
+   1. And when the rules must be run, the declarative nature of rules enables the system to execute the rules in any manner that returns the correct result.  In particular, the system can avoid expensive aggregate queries, and use the old/new delta to compute a 1-row adjustment to the parent row.
+
+:::For example
+
 ##### Adjustments - sum / counts adjusted in 1 row updates, not expensive aggregate SQLs
 Rollups provoke an important design choice: store the aggregate,
 or sum things on the fly.  Here, the stored aggregates are `Customer.Balance`, and `Order.AmountTotal`
