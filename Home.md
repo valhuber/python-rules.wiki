@@ -19,4 +19,4 @@ share the same __init__ module which opens the database.
 
 * It also copies a fresh database, so if you alter
 the nw.db between runs, be careful -
-*your changes will be overridden*
+**your changes will be overridden very time you run a test**
