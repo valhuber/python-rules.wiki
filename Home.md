@@ -15,7 +15,9 @@ For those not familiar, this is basically
 Customers, Orders, OrderDetails and Products.
 
 **Important** - the by-cde and by-rules approaches both
-share the same `init` module which opens the database.
+share the same 
+[`init` module](../blob/master/nw/nw_logic/__init__.py)
+which opens the database.
 
 * It also copies a fresh database, so if you alter
 the nw.db between runs, be careful -
