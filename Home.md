@@ -8,8 +8,15 @@ enforcing Transaction Business logic:
 | [By Code](by-code): uses a standard `before_flush` listener<br>Explores old/new values, adjusting parents  | [By Rules](by-rules): same logic using spreadsheet-like rules<br>5 rules instead of hundreds of lines of code|
 
 
-## Background
+## Background (Note: DB always refreshed)
 The subject database is an adaption of nw,
 with a few rollup columns added.
 For those not familiar, this is basically
 Customers, Orders, OrderDetails and Products.
+
+**Important** - the by-cde and by-rules approaches both
+share the same __init__ module which opens the database.
+
+* It also copies a fresh database, so if you alter
+the nw.db between runs, be careful -
+*your changes will be overridden*
