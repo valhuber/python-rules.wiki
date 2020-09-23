@@ -1,3 +1,27 @@
+figure img src="/images/architecture.png
+
+<figure><img src="/images/architecture.png" width="500"><figcaption>Architecture</figcaption></figure>
+
+brackets /images/architecture.png
+
+[[/images/architecture.png|Architecture]]
+
+<figure><img src="../blob/master/images/architecture.png" width="500"><figcaption>Architecture</figcaption></figure>
+
+brackets ../../images/architecture.png
+
+[[../../images/architecture.png|Architecture]]
+
+figure img src="../../../images/architecture.png
+
+<figure><img src="../../../images/architecture.png" width="500"><figcaption>Architecture</figcaption></figure>
+
+this works
+
+<figure><img src="https://github.com/valhuber/python-rules/blob/master/images/architecture.png" width="500"><figcaption>Architecture</figcaption></figure>
+
+
+
 # Rules to Automate Business Logic 
 For most transaction-oriented database applications, backend database logic
 is a substantial portion of the effort.
