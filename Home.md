@@ -62,6 +62,8 @@ expressed in Python
 
 <figure><img src="https://github.com/valhuber/python-rules/blob/master/images/architecture.png" width="500"><figcaption>Architecture</figcaption></figure>
 
+<figure><img src="../images/architecture.png" width="500"><figcaption>Architecture</figcaption></figure>
+
  1. Your logic is **declared** as Python functions (see example below).
 
  2. Your application makes calls on `sqlalchemy` for inserts, updates and deletes.
