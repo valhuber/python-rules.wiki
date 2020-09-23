@@ -72,21 +72,7 @@ expressed in Python
 
 ## Architecture
 
-figure src="/images/architecture.png
-
-<figure><img src="/images/architecture.png" width="500"><figcaption>Architecture</figcaption></figure>
-
-brackets /images/architecture.png
-
-[[/images/architecture.png|Architecture]]
-
-<figure><img src="../blob/master/images/architecture.png" width="500"><figcaption>Architecture</figcaption></figure>
-
-[[../../images/architecture.png|Architecture]]
-
-<figure><img src="https://github.com/valhuber/python-rules/blob/master/images/architecture.png" width="500"><figcaption>Architecture</figcaption></figure>
-
-<figure><img src="../../../images/architecture.png" width="500"><figcaption>Architecture</figcaption></figure>
+<figure><img src="../raw/master/images/architecture.png" width="500"><figcaption>Architecture 1R</figcaption></figure>
 
  1. Your logic is **declared** as Python functions (see example below).
 
