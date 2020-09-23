@@ -1,5 +1,7 @@
 [Overview](Home)
 
+[Managing Rules](Managing-Rules)
+
 Technology
 
 > [Rule Engines](Rules-Engines)
