@@ -6,6 +6,10 @@ git toolbar relative?
 
 ![alt](raw/master/images/architecture.png)figure img src="/images/architecture.png
 
+triple brackets?
+
+[[[/images/architecture.png]]]
+
 
 brackets /images/architecture.png
 
