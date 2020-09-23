@@ -5,16 +5,16 @@ this works
 
 
 
-<figure><img src="blob/master/images/architecture.png" width="500"><figcaption>Architecture</figcaption></figure>
+<figure><img src="blob/master/images/architecture.png" width="500"><figcaption>Architecture 0</figcaption></figure>
 
 
-<figure><img src="../blob/master/images/architecture.png" width="500"><figcaption>Architecture</figcaption></figure>
+<figure><img src="../blob/master/images/architecture.png" width="500"><figcaption>Architecture 1</figcaption></figure>
 
 
-<figure><img src="../../blob/master/images/architecture.png" width="500"><figcaption>Architecture</figcaption></figure>
+<figure><img src="../../blob/master/images/architecture.png" width="500"><figcaption>Architecture 2</figcaption></figure>
 
 
-<figure><img src="../../../blob/master/images/architecture.png" width="500"><figcaption>Architecture</figcaption></figure>
+<figure><img src="../../../../blob/master/images/architecture.png" width="500"><figcaption>Architecture 3</figcaption></figure>
 
 
 # Rules to Automate Business Logic 
