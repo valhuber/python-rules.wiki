@@ -53,7 +53,7 @@ expressed in Python
 
 ## Architecture
 <figure><img src="(/images/architecture.png" width="500"><figcaption>Architecture</figcaption></figure>
-
+[[/images/architecture.png|Architecture]]
 
  1. Your logic is **declared** as Python functions (see example below).
 
