@@ -56,7 +56,7 @@ expressed in Python
 
 [[/images/architecture.png|Architecture]]
 
-<figure><img src="../../blob/master/images/architecture.png" width="500"><figcaption>Architecture</figcaption></figure>
+<figure><img src="../blob/master/images/architecture.png" width="500"><figcaption>Architecture</figcaption></figure>
 
 [[../../images/architecture.png|Architecture]]
 
