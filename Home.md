@@ -58,7 +58,7 @@ expressed in Python
 
 <figure><img src="../../blob/master/images/architecture.png" width="500"><figcaption>Architecture</figcaption></figure>
 
-[[images/architecture.png|Architecture]]
+[[images/architecture.ext|Architecture]]
 
 <figure><img src="https://github.com/valhuber/python-rules/blob/master/images/architecture.png" width="500"><figcaption>Architecture</figcaption></figure>
 
