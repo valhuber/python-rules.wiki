@@ -4,7 +4,7 @@ figure img src="/images/architecture.png
 
 brackets /images/architecture.png
 
-![[/images/architecture.png|Architecture]]
+!(hi)[/images/architecture.png|Architecture]
 
 <figure><img src="../blob/master/images/architecture.png" width="500"><figcaption>Architecture</figcaption></figure>
 
