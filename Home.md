@@ -1,43 +1,20 @@
-[`blob master`](../blob/master/nw/nw_logic/__init__.py)
-
-[`no blob master`](../images/architecture.png)
-
-[abs image addr](https://github.com/valhuber/python-rules/blob/master/images/architecture.png?raw=true)
-
-[rel image addr](blob/master/images/architecture.png?raw=true)
-
-
-git toolbar
-
-![alt](https://github.com/valhuber/python-rules/raw/master/images/architecture.png)figure img src="/images/architecture.png
-
-git toolbar relative?
-
-![alt](raw/master/images/architecture.png)figure img src="/images/architecture.png
-
-triple brackets?
-
-[[[/images/architecture.png]]]
-
-
-brackets /images/architecture.png
-
-![hi](./images/architecture.png)
-
-<figure><img src="../blob/master/images/architecture.png" width="500"><figcaption>Architecture</figcaption></figure>
-
-brackets ../../images/architecture.png
-
-[[../../images/architecture.png|Architecture]]
-
-figure img src="../../../images/architecture.png
-
-<figure><img src="../../../images/architecture.png" width="500"><figcaption>Architecture</figcaption></figure>
 
 this works
 
 <figure><img src="https://github.com/valhuber/python-rules/blob/master/images/architecture.png" width="500"><figcaption>Architecture</figcaption></figure>
 
+
+
+<figure><img src="blob/master/images/architecture.png" width="500"><figcaption>Architecture</figcaption></figure>
+
+
+<figure><img src="../blob/master/images/architecture.png" width="500"><figcaption>Architecture</figcaption></figure>
+
+
+<figure><img src="../../blob/master/images/architecture.png" width="500"><figcaption>Architecture</figcaption></figure>
+
+
+<figure><img src="../../../blob/master/images/architecture.png" width="500"><figcaption>Architecture</figcaption></figure>
 
 
 # Rules to Automate Business Logic 
