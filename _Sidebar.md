@@ -1,5 +1,7 @@
 [Overview](Home)
 
+[Managing Rules](Managing-Rules)
+
 Technology
 
 > [Rule Engines](Rules-Engines)
@@ -12,4 +14,4 @@ Explore Implementation
 
 > [Rule Engine](by-rules)
 
-> Flask AppBuilder Integration
+> [Flask AppBuilder Integration](Flask-App-Builder-Integration)
