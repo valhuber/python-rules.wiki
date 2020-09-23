@@ -14,4 +14,4 @@ Explore Implementation
 
 > [Rule Engine](by-rules)
 
-> Flask AppBuilder Integration
+> [Flask AppBuilder Integration](Flask-App-Builder-Integration)
