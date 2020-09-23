@@ -1,6 +1,11 @@
-figure img src="/images/architecture.png
+git toolbar
 
-<figure><img src="/images/architecture.png" width="500"><figcaption>Architecture</figcaption></figure>
+![alt](https://github.com/valhuber/python-rules/raw/master/images/architecture.png)figure img src="/images/architecture.png
+
+git toolbar relative?
+
+![alt](raw/master/images/architecture.png)figure img src="/images/architecture.png
+
 
 brackets /images/architecture.png
 
