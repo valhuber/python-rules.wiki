@@ -1,3 +1,8 @@
+[`blob master`](../blob/master/nw/nw_logic/__init__.py)
+
+[`no blob master`](../nw/nw_logic/__init__.py)
+
+
 git toolbar
 
 ![alt](https://github.com/valhuber/python-rules/raw/master/images/architecture.png)figure img src="/images/architecture.png
