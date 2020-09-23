@@ -1,6 +1,6 @@
 [`blob master`](../blob/master/nw/nw_logic/__init__.py)
 
-[`no blob master`](../nw/nw_logic/__init__.py)
+[`no blob master`](../images/architecture.png)
 
 
 git toolbar
