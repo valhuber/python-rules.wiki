@@ -52,7 +52,12 @@ expressed in Python
 
 
 ## Architecture
+
+figure src="/images/architecture.png
+
 <figure><img src="/images/architecture.png" width="500"><figcaption>Architecture</figcaption></figure>
+
+brackets /images/architecture.png
 
 [[/images/architecture.png|Architecture]]
 
