@@ -8,7 +8,7 @@ this works
 <figure><img src="blob/master/images/architecture.png" width="500"><figcaption>Architecture 0</figcaption></figure>
 
 
-<figure><img src="../blob/master/images/architecture.png" width="500"><figcaption>Architecture 1</figcaption></figure>
+<figure><img src="../raw/master/images/architecture.png" width="500"><figcaption>Architecture 1R</figcaption></figure>
 
 
 <figure><img src="../../blob/master/images/architecture.png" width="500"><figcaption>Architecture 2</figcaption></figure>
