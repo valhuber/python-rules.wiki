@@ -1,22 +1,3 @@
-
-this works
-
-<figure><img src="https://github.com/valhuber/python-rules/blob/master/images/architecture.png" width="500"><figcaption>Architecture</figcaption></figure>
-
-
-
-<figure><img src="blob/master/images/architecture.png" width="500"><figcaption>Architecture 0</figcaption></figure>
-
-
-<figure><img src="../raw/master/images/architecture.png" width="500"><figcaption>Architecture 1R</figcaption></figure>
-
-
-<figure><img src="../../blob/master/images/architecture.png" width="500"><figcaption>Architecture 2</figcaption></figure>
-
-
-<figure><img src="../../../../blob/master/images/architecture.png" width="500"><figcaption>Architecture 3</figcaption></figure>
-
-
 # Rules to Automate Business Logic 
 For most transaction-oriented database applications, backend database logic
 is a substantial portion of the effort.
@@ -165,7 +146,7 @@ automating multi-table transaction logic.
    
 #### Example: Add Order - Multi-Table Adjustment, Chaining
 
-<figure><img src="images/check-credit.png" width="500"><figcaption>The <b>Add Order</b> example illustrates chaining as OrderDetails are added:
+<figure><img src="../raw/master/images/check-credit.png" width="500"><figcaption>The <b>Add Order</b> example illustrates chaining as OrderDetails are added:
 </figcaption></figure>
 
 1. The `OrderDetail.UnitPrice` is referenced from the Product
@@ -221,7 +202,7 @@ for more information on Rule Execution.
 
 #### Example: Ship Order - Pruning, Adjustment and Cascade
 
-<figure><img src="images/ship-order.png" width="500"><figcaption>The <b>ship / unship order</b> example illustrates pruning and adjustment:<br/></figcaption></figure>  
+<figure><img src="../raw/master/images/ship-order.png" width="500"><figcaption>The <b>ship / unship order</b> example illustrates pruning and adjustment:<br/></figcaption></figure>  
   <br/>
 
 If `DueDate` is altered, nothing is dependent on that,
