@@ -52,9 +52,11 @@ expressed in Python
 
 
 ## Architecture
-<figure><img src="(/images/architecture.png" width="500"><figcaption>Architecture</figcaption></figure>
+<figure><img src="/images/architecture.png" width="500"><figcaption>Architecture</figcaption></figure>
 
 [[/images/architecture.png|Architecture]]
+
+<figure><img src="../blob/master/images/architecture.png" width="500"><figcaption>Architecture</figcaption></figure>
 
  1. Your logic is **declared** as Python functions (see example below).
 
