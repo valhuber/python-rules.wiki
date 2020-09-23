@@ -2,6 +2,8 @@
 
 [`no blob master`](../images/architecture.png)
 
+[image addr](https://github.com/valhuber/python-rules/blob/master/images/architecture.png?raw=true)
+
 
 git toolbar
 
