@@ -12,6 +12,5 @@ TBD
 
 ## Debug
 
-### Debugger
 
 ### Logging
