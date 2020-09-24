@@ -76,7 +76,6 @@ providing automation for _multi-table logic_.
 Logic does not apply to updates outside sqlalchemy,
 or to sqlalchemy batch updates or unmapped sql updates.
 
-
 ## Declaring Logic as Spreadsheet-like Rules
 To illustrate, let's use an adaption
 of the Northwind database,
@@ -85,34 +84,82 @@ For those not familiar, this is basically
 Customers, Orders, OrderDetails and Products,
 as shown in the diagrams below.
 
+##### Declare rules using Python
 Logic is declared as spreadsheet-like rules as shown below
-from  [`nw_rules_bank.py`]((../blob/master/nw/nw_logic/nw_rules_bank.py),
-activated in [`__init__.py`]((../blob/master/nw/nw_logic/__init__.py).
-The logic below implements the *check credit* requirement:
-* *the balance must not exceed the credit limit,*
-* *where the balance is the sum of the unshipped order totals*
-* *which is the rollup of OrderDetail Price * Quantities:*
+from  [`nw/nw_logic/nw_rules_bank.py`](../blob/master/nw/nw_logic/nw_rules_bank.py),
+which implements the *check credit* requirement:
 ```python
-Rule.constraint(validate=Customer, as_condition=lambda row: row.Balance <= row.CreditLimit,
-                error_msg="balance ({row.Balance}) exceeds credit ({row.CreditLimit})")
-Rule.sum(derive=Customer.Balance, as_sum_of=Order.AmountTotal,
-         where=lambda row: row.ShippedDate is None)  # *not* a sql select sum
-
-Rule.sum(derive=Order.AmountTotal, as_sum_of=OrderDetail.Amount)
-
-Rule.formula(derive=OrderDetail.Amount, as_expression=lambda row: row.UnitPrice * row.Quantity)
-Rule.copy(derive=OrderDetail.UnitPrice, from_parent=Product.UnitPrice)
+def activate_basic_check_credit_rules():
+    """ Check Credit Requirement:
+        * the balance must not exceed the credit limit,
+        * where the balance is the sum of the unshipped order totals
+        * which is the rollup of OrderDetail Price * Quantities:
+    """
+    
+    Rule.constraint(validate=Customer, as_condition=lambda row: row.Balance <= row.CreditLimit,
+                    error_msg="balance ({row.Balance}) exceeds credit ({row.CreditLimit})")
+    Rule.sum(derive=Customer.Balance, as_sum_of=Order.AmountTotal,
+             where=lambda row: row.ShippedDate is None)  # *not* a sql select sum
+    
+    Rule.sum(derive=Order.AmountTotal, as_sum_of=OrderDetail.Amount)
+    
+    Rule.formula(derive=OrderDetail.Amount, as_expression=lambda row: row.UnitPrice * row.Quantity)
+    Rule.copy(derive=OrderDetail.UnitPrice, from_parent=Product.UnitPrice)
 ```
  
 We add 3 more rules to manage UnitsInStock:
 * _when orders are shipped, reduce the UnitsInStock for the ordered items_
 ```python
-Rule.formula(derive=OrderDetail.ShippedDate, as_expression=lambda row: row.OrderHeader.ShippedDate)
-
-Rule.sum(derive=Product.UnitsShipped, as_sum_of=OrderDetail.Quantity,
-         where="row.ShippedDate is not None")
-Rule.formula(derive=Product.UnitsInStock, calling=units_in_stock)
+    Rule.formula(derive=OrderDetail.ShippedDate, as_expression=lambda row: row.OrderHeader.ShippedDate)
+    
+    Rule.sum(derive=Product.UnitsShipped, as_sum_of=OrderDetail.Quantity,
+             where="row.ShippedDate is not None")
+    Rule.formula(derive=Product.UnitsInStock, calling=units_in_stock)
 ```
+That _defines_ the rules; we _activate_ them as follows.
+
+##### Activate Rules
+One of the test programs is 
+[`nw/trans_tests/add_order.py`](../blob/master/nw/trans_tests/add_order.py).
+It activates the rules using this import:
+```python
+from nw.nw_logic import session  # opens db, activates logic listener <--
+```
+ 
+This executes [`nw/nw_logic/__init__.py`](../blob/master/nw/nw_logic/__init__.py),
+which sets up the rule engine:
+```python
+by_rules = True  # True => use rules, False => use hand code (for comparison)
+if by_rules:
+    rule_bank_setup.setup(session, engine)     # setup rules engine
+    activate_basic_check_credit_rules()        # loads rules above
+    rule_bank_setup.validate(session, engine)  # checks for cycles, etc
+else:
+    # ... conventional after_flush listeners (to see rules/code contrast)
+```
+
+## Logic Execution: Watch, React, Chain
+The activation does not execute any logic.
+It simply registers some listeners, and loads the rules
+into memory.
+
+The rules run when you commit altered sqlalchemy row.
+No changes are required to the sqlalchemy api's.
+
+The engine gains control on sqlalchemy `after_flush`.
+It operates much as you might imagine a spreadsheet:
+
+* **Watch** - for inserts, deletes, and updates at the *attribute* level
+
+* **React** - derivation rules referencing changes are (re)executed
+(forward chaining *rule inference*); unreferenced rules are pruned.
+
+* **Chain** - if recomputed values are referenced by still other rules,
+*these* are re-executed.  Note this can be in other tables, thus
+automating multi-table transaction logic.
+
+Let's see how.
+
 The specification is fully executable, and governs around a
 dozen transactions.  Here we look at 2 simple examples:
 
@@ -124,24 +171,6 @@ is changed, adjust the Customers `Balance`
 
 These representatively complex transactions illustrate
 common logic execution patterns, described in the following sections.
-
-
-## Logic Execution: Watch, React, Chain
-The engine operates much as you might imagine a spreadsheet:
-
-* **Watch** - for inserts, deletes, and updates at the *attribute* level
-
-* **React** - derivation rules referencing changes are (re)executed
-(forward chaining *rule inference*); unreferenced rules are pruned.
-
-* **Chain** - if recomputed values are referenced by still other rules,
-*these* are re-executed.  Note this can be in other tables, thus
-automating multi-table transaction logic.
-
-   * Unlike coarse-grained triggers or event handlers at the table level,
-   derivations are fine-grained at the attribute level.
-   * This enables the rules system to automate efficiencies like pruning
-   and adjustment, as described below
    
    
 #### Example: Add Order - Multi-Table Adjustment, Chaining

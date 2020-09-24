@@ -1,6 +1,21 @@
 ## Update
 
-Alter your [`nw_rules_bank.py`]((../blob/master/nw/nw_logic/nw_rules_bank.py):
+Alter your [`nw_app/app/__init__.py`](../blob/master/nw_app/app/__init__.py):
 ```
-TBD
+appbuilder = AppBuilder(app, db.session)
+
+if use_rules:  # insert this....
+    rule_bank_setup.setup(db.session, db.engine)
+    activate_basic_check_credit_rules()
+    rule_bank_setup.validate(db.session, db.engine)  # checks for cycles, etc
+
+```
+
+The code above requires several imports.
+Depending on your project structure,
+you may need to update Python's search
+path.  This was, in fact, required here,
+with code like:
+```python
+sys.path.append(required_path_python_rules)
 ```
