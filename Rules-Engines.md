@@ -106,7 +106,7 @@ rule execution is bound into update processing.
 
 | Category |      Consideration    | Transaction Logic |
 | ------------- | ------------- | ----------- |
-| **Scalable** | Rules should minimize SQL overhead, _automatically_ | Old row access enables [pruning and sql optimizations](Mult-Table-Logic-Execution) |
+| **Scalable** | Rules should minimize SQL overhead, _automatically_ | Old row access enables [pruning and sql optimizations](Multi-Table-Logic-Execution) |
 | **Extensible** | Developers must be able to extend rule-based logic | Many rules (events, constraints) invoke Python, providing access to all that entails |
 | **Manageable** | Developers must be able to use existing developer tools and procedures for code editing, debugging, code management, etc | Rules are Python code - use standard editors (with code completion), debuggers, and source code control systems and procedures |
 | **Integrity** | The system should ensure that *all* the rules are consistently enforced, in *all* cases | All ORM access enforces the rules |
