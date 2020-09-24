@@ -23,6 +23,16 @@ Versata had a 2000 IPO of $3.4B, with over 700 customers
     * Studies of a dozen systems indicated over 97% of the backend logic
     was automated by rules, and that each rule represented about a page of code
     (generally consistent with our 5 vs. 200 example)
+    
+    * So, to put an appropriately fine point on it:
+    
+        * Backends are nearly half the project
+        
+        * Rules can automate over 95% of your logic
+        
+        * With a compression factor of 40:1
+        
+        * And enable extensibility and manageability with Python
 
 * CA Live API Creator - over 100 customers, where rules were integrated
 with API creation and execution.
@@ -35,7 +45,7 @@ to the Python / open source community.
 Let's consider these rule technologies in the light of the following requirements:
 
 
-### Transaction Logic Requirements
+#### Transaction Logic Requirements
 
 | Category |      Consideration    |
 | ------------- | ------------- |
@@ -83,7 +93,7 @@ it has _no choice_ but to read all the orders (and OrderDetails).
 
 We also note that decision logic is _explicitly called_.  That
 means that you need to audit _all_ of the accessing code
-to verify the call is made.  Transaction logic, by contrast,
+to verify the logic is enforced.  Transaction logic, by contrast,
 ensures that all sqlalchemy access enforces the logic.
 
 That said, these technologies are also synergistic:
@@ -92,12 +102,12 @@ That said, these technologies are also synergistic:
 
 #### Transaction Rules
 This implementation is a Transaction Rules Engine:
-rule execution is bound into update logic.
+rule execution is bound into update processing.
 
 | Category |      Consideration    | Transaction Logic |
 | ------------- | ------------- | ----------- |
 | **Scalable** | Rules should minimize SQL overhead, _automatically_ | Old row access enables [pruning and sql optimizations](Mult-Table-Logic-Execution) |
 | **Extensible** | Developers must be able to extend rule-based logic | Many rules (events, constraints) invoke Python, providing access to all that entails |
 | **Manageable** | Developers must be able to use existing developer tools and procedures for code editing, debugging, code management, etc | Rules are Python code - use standard editors (with code completion), debuggers, and source code control systems and procedures |
-| **Integrity** | The system should ensure that *all* the rules are consistently enforced, in *all* cases | All ORM access is rule-managed |
+| **Integrity** | The system should ensure that *all* the rules are consistently enforced, in *all* cases | All ORM access enforces the rules |
 | **Architecture** | Logic should _automatically_ enforced over all apps and APIs | Logic enforcement is factored out of UI controllers, so shared over all apps and APIs |
