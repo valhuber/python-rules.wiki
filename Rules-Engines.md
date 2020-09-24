@@ -2,24 +2,40 @@ Skeptical?  You should be.  Taking a rule-based approach to
 logic has serious implications for performance, quality and manageability.
 
 And, let's be honest, rules engines have gotten a bit of a bad rap
-for transaction logic.  This page offers 2 perspectives:
+for transaction logic, mainly for performance.
+That's because there are different _types_ of rules engines
+(process, decision and transaction), and only the latter
+meets the transaction requirements summarized below.
 
-* Empirical - Transaction-oriented rule technology has been applied with great success,
-over a number of generations.  We review those below.
 
-* Conceptual - there are underlying technical reasons that
-why some approaches have failed for transaction logic,
-where this approach has succeeded:
+## Empirical Experience - Transaction Rules
+In fact, Transaction Rule engines have a proven track record of success:
 
-    * Experience has shown that classic Process and Decision rules
-    are useful in many contexts, but _not for transaction processing_.
-   
-    * This implementation - Transaction Rules - is designed
-    to meet the requirements of transaction logic
+* Wang Labs - the PACE DBMS enforced these rules, highly valued by over 6500 customers,
+and was regarded as one of Wang's top products
+
+* Versata - a J2EE startup backed by the founders of Microsoft, SAP, Ingres and Informix,
+Versata had a 2000 IPO of $3.4B, with over 700 customers
+
+    * These systems tending to be large (typically 200-800 tables),
+    with high demands for throughput and complexity
     
-    * Let's understand why
+    * Studies of a dozen systems indicated over 97% of the backend logic
+    was automated by rules, and that each rule represented about a page of code
+    (generally consistent with our 5 vs. 200 example)
 
-## Transaction Logic Requirements
+* CA Live API Creator - over 100 customers, where rules were integrated
+with API creation and execution.
+
+This implementation brings the same technology
+to the Python / open source community.
+
+
+## Key Differences in Rules Engines: Process, Decision, Transaction
+Let's consider these rule technologies in the light of the following requirements:
+
+
+### Transaction Logic Requirements
 
 | Category |      Consideration    |
 | ------------- | ------------- |
@@ -29,25 +45,6 @@ where this approach has succeeded:
 | **Integrity** | The system should ensure that *all* the rules are consistently enforced, in *all* cases |
 | **Architecture** | Logic should _automatically_ enforced over all apps and APIs |
 
-## Empirical Experience - Transaction Rules
-Transaction Rule engines are less common, but my own
-past experience demonstrates a proven track record of success:
-
-* Wang Labs - the PACE DBMS enforced these rules, highly valued by over 6500 customers,
-and was regarded as one of Wang's top products
-
-* Versata - a J2EE startup backed by the founders of Microsoft, SAP, Ingres and Informix,
-Versata had a 2000 IPO of $3.4B, with over 700 customers
-
-* CA Live API Creator - over 100 customers, where rules were integrated
-with API creation.
-
-This implementation brings the same technology
-to the Python / open source community.
-
-
-## Conceptual Differences in Rules Engines: Process, Decision, Transaction
-Let's consider these rule technologies in the light of the following requirements:
 
 #### Process Rules
 
