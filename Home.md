@@ -294,7 +294,7 @@ pretty abstract.
 
 Business users relate best to actual working pages -
 _their_ intepretation of working software.
-The [fab-quick-start](https://github.com/valhuber/fab-quick-start/wiki))
+The [fab-quick-start](https://github.com/valhuber/fab-quick-start/wiki)
 project enables you to build basic web app in minutes.
 
 This project has already generated such an app, which you can run like this
@@ -317,56 +317,6 @@ and get the same result
 
 * maintenance is simple - just make changes, additions and deletions,
 the engine will reorganize execution order and database access, automatically
-
-
-## Installation
-
-To get started, you will need:
-
-* Python3.8 (Relies on `from __future__ import annotations`, so requires Python 3.8)
-
-   * Run the windows installer; on mac/Unix, consider [using brew](https://opensource.com/article/19/5/python-3-default-mac#what-to-do)
-   
-* virtualenv - see [here](https://www.google.com/url?q=https%3A%2F%2Fpackaging.python.org%2Fguides%2Finstalling-using-pip-and-virtual-environments%2F%23creating-a-virtual-environment&sa=D&sntz=1&usg=AFQjCNEu-ZbYfqRMjNQ0D0DqU1mhFpDYmw)  (e.g.,  `pip install virtualenv`)
-
-* An IDE - any will do (I've used [PyCharm](https://www.jetbrains.com/pycharm/download) and [VSCode](https://code.visualstudio.com), install notes [here](https://github.com/valhuber/fab-quick-start/wiki/IDE-Setup)) - ide will do, though different install / generate / run instructions apply for running programs
-
-Issues?  [Try here](https://github.com/valhuber/fab-quick-start/wiki/Mac-Python-Install-Issues)
-
-
-Using your IDE or command line: 
-```
-git fork / clone
-cd python-rules
-virtualenv venv
-source venv/bin/activate
-pip install -r requirements.txt
-```
-The project includes:
-* the logic engine that executes the rules
-* the sample database (sqlite, so no db install is required)
-* business logic, both
-[by-code](https://github.com/valhuber/python-rules/wiki/by-code) and
-[by-rules,](https://github.com/valhuber/python-rules/wiki/by-rules)
-to facilitate comparison
-   * control whether logic is via rules or code by altering`by_rules` in
-   [`__init__.py`](https://github.com/valhuber/python-rules/blob/master/nw/nw_logic/__init__.py)
-* a test folder that runs various sample transactions
-
-You can run the programs in the `nw/trans_tests` folder
-(note the generated log),
-and/or review this readme and the wiki.
-
-## Status: Running, Under Development
-Essential functions running on 9/6/2020:
-multi-table transactions -
-key paths of copy, formula, constraint, sum and event rules. 
-
-Not complete, under active development.  Key remaining items
-delete, and fix constraint messages with Flask / Flask AppBuilder.
-
-Ready to explore and provide feedback
-on general value, and features.
 
 
 ## Background (Note: DB always refreshed)

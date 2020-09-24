@@ -1,4 +1,4 @@
-## Update
+## Update app module
 
 Alter your [`nw_app/app/__init__.py`](../blob/master/nw_app/app/__init__.py):
 ```
