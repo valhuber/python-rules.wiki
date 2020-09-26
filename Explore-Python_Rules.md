@@ -39,13 +39,11 @@ and/or review this readme and the wiki.
 
 
 ## Deploy to Pypi
-Since ```fab-quick-start``` is normally run via the command line, we must deploy to the PyPi site.
-
 Using [this reference](https://packaging.python.org/tutorials/packaging-projects/)...
 
 Acquire the setup software (initial, 1-time setup):
 ```
-cd fab-quick-start
+cd python-rules
 deactivate
 python setup.py install
 python3 -m pip install --user --upgrade twine
@@ -56,7 +54,7 @@ Creating the `dist`, **first time**
 Get a [Saved API Key](https://test.pypi.org/manage/account/#api-tokens)
 
 ```
-cd fab-quick-start
+cd python-rules
 deactivate
 python3 setup.py sdist bdist_wheel
 # verify this produced the dist folder; next command uploads to test Pypi
@@ -75,11 +73,21 @@ python3 setup.py sdist bdist_wheel
 python3 -m twine upload  --skip-existing --repository testpypi dist/*
 ```
 
-To install (beware - may require 15 mins until new version is active.
+To install locally (beware - may require 15 mins until new version is active.
 ```
 source venv/bin/activate
-pip uninstall fab-quick-start
-pip install -i https://test.pypi.org/simple/ fab-quick-start
-cd nw-app
-val@valMbp nw-app % fab-quick-start --help
+pip uninstall python-rules
+pip install -i https://test.pypi.org/simple/ python-rules
+```
+
+#### Local pip
+
+Per [this helpful link](https://stackoverflow.com/questions/41535915/python-pip-install-from-local-dir),
+you can build the wheel and install locally:
+
+```
+cd my_project
+virtualenv venv
+source venv/bin/activate
+pip install ../dist
 ```
