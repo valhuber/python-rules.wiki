@@ -87,9 +87,12 @@ and the name of the RuleSet to run
 
 Decision engines _cannot_ make presumptions about old rows,
 so when they encounter a rule like `balance is sum of order amounts`,
-it has _no choice_ but to read all the orders (and OrderDetails).
+it has _no choice_ but to read all the Orders (and each of
+their OrderDetails).
 
-> This can reduce performance by __multiple orders of magnitude.__
+> This is fine for a single-user "what-if" request.  But
+> for multi-user transaction processing, this can
+> reduce performance by __multiple orders of magnitude.__
 
 We also note that decision logic is _explicitly called_.  That
 means that you need to audit _all_ of the accessing code
