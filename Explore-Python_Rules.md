@@ -86,8 +86,8 @@ Per [this helpful link](https://stackoverflow.com/questions/41535915/python-pip-
 you can build the wheel and install locally:
 
 ```
-cd my_project
+cd receiving_project
 virtualenv venv
 source venv/bin/activate
-pip install ../dist
+pip install ../python-rules
 ```
