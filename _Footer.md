@@ -1,0 +1,1 @@
+<figure><img src="../raw/master/images/jetbrains-variant-4.png" ><figcaption>Developed with PyCharm</figcaption></figure>
