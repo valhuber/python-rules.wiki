@@ -2,7 +2,7 @@
 
 ## Assumptions
 Rules are associated with Mapped Tables and their Columns.  You can think of
-them as extensions to the (logical) schema, or your sqlalchemy `models` class
+them as extensions to the (logical) schema, or your SQLAlchemy `models` class
 definitions.
 
 Rules are intended to govern derivations / constraints as transactions
@@ -11,9 +11,9 @@ as starting processes / sending mail or messages as a result of a
 transaction.
 
 Transaction logic does not address:
-* sqlalchemy mass updates
-* sqlalchemy updates not using Mapped Class (ie., "raw sql")
-* updates made outside sqlalchemy
+* SQLAlchemy mass updates
+* SQLAlchemy updates not using Mapped Class (ie., "raw sql")
+* updates made outside SQLAlchemy
 
 Open questions:
 * Inheritance
@@ -44,18 +44,21 @@ Rule.formula(derive=Product.UnitsInStock, calling=units_shipped)
 Note code completion enables you to discover and code rules in IDEs.
 
 ## Implementation Overview
-The [logic-engine](https://github.com/valhuber/python-rules/tree/master/logic_engine)
+The [python-rules](../blob/master/python_rules) package
 provides for the definition and enforcement of rules.
 
 ### Rule Declared on Mapped Classes
-[rules.py](../blob/master/logic_engine/rules.py)
-provides functions for rule definition.  These "deposit" the rules in the
-[rules_bank](../blob/master/logic_engine/rule_bank).
+[rules.py](../blob/master/python_rules/rules.py)
+provides functions for rule definition.  Invoking these "deposits" rules in the
+[rules_bank](../blob/master/python_rules/rule_bank), where
+the rules are stored in memory for the
+logic engine.
 
-Rule classes are in the [rule_type](../blob/master/logic_engine/rule_type)
-package.  Instances of these are what is deposited in the RuleBank.
+Rule classes are in the [rule_type](../blob/master/python_rules/rule_type)
+package.  Instances of these are what is deposited in the RuleBank,
+and are executed when transactions are committed.
 
-The [rule_bank](../blob/master/logic_engine/rule_bank/rule_bank.py)
+The [rule_bank](../blob/master/python_rules/rule_bank/rule_bank.py)
 is a singleton, which maintains the rules by table.
 
 `rule_bank_withdraw` and `rule_back_deposit` are essentially
@@ -65,7 +68,7 @@ desirable.
 
 ### Execution
 
-Here we focus on placing an order, and checking credit. The focus here is on multi-level roll-ups, to compute the balance and check it against the credit.
+Let's consider placing an order, and checking credit. The focus here is on multi-level roll-ups, to compute the balance and check it against the credit.
 
 Execution begins in [`trans_tests/add_order.py`](../blob/master/nw/trans_tests/add_order.py).
 
@@ -82,20 +85,59 @@ which loads the rules into the RuleBank
 The RuleBank is a singleton, which
 maintains the rules for each mapped class.
 
-When `add_order.py` issues commit, sqlalchemy invokes the
-[`before_flush listeners`](../blob/master/logic_engine/exec_trans_logic/listeners.py),
+When `add_order.py` issues commit, SQLAlchemy invokes the
+[`before_flush listeners`](../blob/master/python_rules/exec_trans_logic/listeners.py),
 which, for each row:
-1. Creates a [LogicRow instance](../blob/master/logic_engine/exec_row_logic/logic_row.py): this wraps the row and old_row
-2. Logic row implements the logic for for `insert`, `delete` and `update` rows.
+1. Creates a [LogicRow instance](../blob/master/python_rules/exec_row_logic/logic_row.py): this wraps the row and old_row
+2. LogicRow implements the logic for for `insert`, `delete` and `update` rows.
 This is the **core of the rules engine.**
 
 The `old_row` is of paramount importance, enabling
 pruning, adjustment logic, and user logic (how much
 did the salary change?)
 
-LogicRow finds the rules for that mapped table from the RuleBank,
-and executes the [rule_type instance](../blob/master/logic_engine/rule_type)
+##### Logic Row Operation
+`update` looks like this:
+``` python
+    def update(self, reason: str = None, row: base = None):
+        """
+        make updates - with logic - in events, for example
 
+        row = sqlalchemy read
+        logic_row.update(row=row, msg="my log message")
+        """
+        if row is not None:
+            user_logic_row = self.user_row_update(row=row, ins_upd_dlt="upd")
+            user_logic_row.update(reason=reason)
+        else:
+            self.reason = reason
+            self.log("Update - " + reason)
+            self.early_row_events()
+            self.copy_rules()
+            self.formula_rules()
+            self.adjust_parent_aggregates()  # parent chaining (sum / count adjustments)
+            self.constraints()
+            self.cascade_to_children()  # child chaining (cascade changed parent references)
+            if self.row_sets is not None:  # eg, for debug as in upd_order_shipped test
+                self.row_sets.remove_submitted(logic_row=self)
+
+```
+LogicRow finds the rules for that mapped table from the RuleBank,
+and executes the [rule_type instance](../blob/master/python_rules/rule_type).
+
+For example, here are `formula_rules`:
+```python
+    def formula_rules(self):
+        """ execute un-pruned formulae, in dependency order """
+        self.log_engine("formula_rules")
+        formula_rules = rule_bank_withdraw.rules_of_class(self, Formula)
+        formula_rules.sort(key=lambda formula: formula._exec_order)
+        for each_formula in formula_rules:
+            if not self.is_formula_pruned(each_formula):
+                each_formula.execute(self)
+
+```
+##### Logic Chaining
 Rules operation is "forward chaining".  The system analyzes each rule for dependencies;
 when those are changed, the system recomputes (or adjusts) the referencing value.
 This can chain forward, even across tables.  So, a change to an OrderDetail can
@@ -141,7 +183,7 @@ A singleton with (from the code):
 Attributes
 
 _tables Dict[mapped_class_name: str, List[TableRules]]
-_metadata, _base, _engine from sqlalchemy
+_metadata, _base, _engine from SQLAlchemy
 ```
 
 Where `TableRules` is (again, from the code):
@@ -157,7 +199,7 @@ attributes
 
 Each `formula` has an `_exec_order`, which determines
 execution order.  It is set in
-[`rule_bank_setup.validate()`](../blob/master/logic_engine/rule_bank/rule_bank_setup.py),
+[`rule_bank_setup.validate()`](../blob/master/python_rules/rule_bank/rule_bank_setup.py),
 (and yes, detects cycles).
 
 Formulas are also pruned if their dependent attributes
@@ -165,7 +207,7 @@ are unchanged.  This is driven by `formula._dependencies`,
 which is list of attributes this rule refers to, including parent.attribute.
 
 This is set in the formula constructor which calls
-[`AbstractRule#parse_dependencies`](../blob/master/logic_engine/rule_type/abstractrule.py).
+[`AbstractRule#parse_dependencies`](../blob/master/python_rules/rule_type/abstractrule.py).
 
 ### Aggregates - Adjustments (1 per parent)
 The objective here is adjustment processing.  Also,
@@ -217,7 +259,7 @@ eg,
 This of course requires we track
 the child references to a parent, by role.
 We obtain that via
-[`rule_bank_withdraw.get_referring_children`](../blob/master/logic_engine/rule_bank/rule_bank_withdraw.py):
+[`rule_bank_withdraw.get_referring_children`](../blob/master/python_rules/rule_bank/rule_bank_withdraw.py):
 ```
 def get_referring_children(parent_logic_row: LogicRow) -> dict:
     """
