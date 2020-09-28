@@ -1,0 +1,58 @@
+# Banking 
+This illustrates complex logic, including multiple sums,
+integrated with Python event.
+
+## Logic
+```python
+def activate_basic_rules():
+    def transferFunds(row: TRANSFERFUND, old_row: TRANSFERFUND, logic_row: LogicRow):
+        if logic_row.ins_upd_dlt == "ins" or True:  # logic engine fills parents for insert
+            print("Transfer from source to target")
+
+    Rule.sum(derive=CHECKING.Deposits, as_sum_of=CHECKINGTRANS.DepositAmt)
+    Rule.sum(derive=CHECKING.Withdrawls, as_sum_of=CHECKINGTRANS.WithdrawlAmt)
+    Rule.formula(derive=CHECKING.AvailableBalance, as_expression=lambda  row: row.Deposits - row.Withdrawls)
+    Rule.count(derive=CHECKING.ItemCount, as_count_of=CHECKINGTRANS)
+
+    Rule.sum(derive=CUSTOMER.CheckingAcctBal, as_sum_of=CHECKING.AvailableBalance)
+    Rule.sum(derive=CUSTOMER.SavingsAcctBal, as_sum_of=SAVING.AvailableBalance)
+    Rule.formula(derive=CUSTOMER.TotalBalance, as_expression=lambda row: row.CheckingAcctBal + row.SavingsAcctBal)
+    Rule.constraint(validate=CUSTOMER,
+                    as_condition=lambda row: row.TotalBalance >= 0,
+                    error_msg="You balance ({row.TotalBalance}) is less than 0)")
+
+    Rule.sum(derive=SAVING.Withdrawls, as_sum_of=SAVINGSTRANS.WithdrawlAmt)
+    Rule.sum(derive=SAVING.Deposits, as_sum_of=SAVINGSTRANS.DepositAmt)
+    Rule.formula(derive=SAVING.AvailableBalance, as_expression=lambda row: row.Deposits - row.Withdrawls)
+    Rule.count(derive=SAVING.ItemCount, as_count_of=SAVINGSTRANS)
+
+    Rule.formula(derive=CHECKINGTRANS.Total, as_expression=lambda row: row.DepositAmt - row.WithdrawlAmt)
+    Rule.formula(derive=SAVINGSTRANS.Total, as_expression=lambda row: row.DepositAmt - row.WithdrawlAmt)
+
+    Rule.commit_row_event(on_class=TRANSFERFUND, calling=transferFunds)
+```
+
+## Data Model
+<figure><img src="../raw/master/images/banking/BankingDemoSchema.PNG" width="500"></figure>
+
+## Sample Transactions
+
+
+#### Deposit To Checking - inserts a `CHECKINGTRANS`
+
+```python
+deposit = models.CHECKINGTRANS(TransId=100, CustNum=2, AcctNum=2, DepositAmt=1000, WithdrawlAmt=0, TransDate=trans_date)
+```
+
+Which:
+1. Adjusts `derive=CHECKING.Deposits, as_sum_of=CHECKINGTRANS.DepositAmt`
+2. Adjusts `derive=CHECKING.ItemCount, as_count_of=CHECKINGTRANS`
+3. Which recomputes `derive=CHECKING.AvailableBalance, as_expression=lambda  row: row.Deposits - row.Withdrawls`
+4. Which adjusts `derive=CUSTOMER.CheckingAcctBal, as_sum_of=CHECKING.AvailableBalance`
+
+Visible in the log:
+```
+..CHECKINGTRANS[100] {Formula Total} AcctNum: 2, ChkNo: None, CustNum: 2, DepositAmt: 1000, ImageURL: None, Total: 1000, TransDate: 2020-10-01 00:00:00, TransId: 100, WithdrawlAmt: 0  row@: 0x10dbd2880 - 2020-09-28 11:07:33,216 - logic_logger - DEBUG
+....CHECKING[2 | 2] {Update - Adjusting CHECKING} AcctNum: 2, AcctType: C, AvailableBalance: 0.00, CreditCode: 1, CreditLimit: 0.00, CurrentBalance: 0.00, CustNum: 2, Deposits: 1000.00, ItemCount:  [0-->] 1, Withdrawls: 0.00  row@: 0x10de4ba00 - 2020-09-28 11:13:32,938 - logic_logger - DEBUG
+....CHECKING[2 | 2] {Prune Formula: AvailableBalance [['Deposits', 'Withdrawls']]} AcctNum: 2, AcctType: C, AvailableBalance: 0.00, CreditCode: 1, CreditLimit: 0.00, CurrentBalance: 0.00, CustNum: 2, Deposits: 1000.00, ItemCount:  [0-->] 1, Withdrawls: 0.00  row@: 0x10de4ba00 - 2020-09-28 11:13:32,942 - logic_logger - DEBUG
+```
